@@ -1,33 +1,34 @@
-# EX01 - Developing a Simple Webserver
+# EX.No: 01 DEVELOP A SIMPLE WEBSERVER
+
+## Date
+02-12-2026
 
 ## AIM
+
 To develop a simple webserver to serve HTML pages and display the list of protocols in the TCP/IP Protocol Suite.
 
-## STUDENT DETAILS
-- Name: Anish
-- Register Number: 26019032
+## ALGORITHM
 
-## REQUIREMENTS
-- Python 3
-- A web browser
+1. Import the `HTTPServer` and `SimpleHTTPRequestHandler` classes from Python's `http.server` module.
+2. Set the host address to `127.0.0.1` and port number to `8000`.
+3. Create a custom request handler class.
+4. Handle browser GET requests and display the requested path in the terminal.
+5. Add a custom response header for the student project.
+6. Create an HTTP server using the host, port and custom request handler.
+7. Start the server using `serve_forever()`.
+8. Open the local server address in a browser to view the HTML page.
+9. Stop the server using Ctrl+C.
 
-## FILES
-- `server.py` - Python program that starts the HTTP server and handles browser requests.
-- `index.html` - Web page displaying common TCP/IP protocols and student details.
+## PROGRAM
 
-## HOW TO RUN
-1. Download or clone this repository.
-2. Open a terminal in this folder.
-3. Run the command:
+The program is written in Python using the built-in `http.server` module.
 
-   ```bash
-   python server.py
-   ```
+**Source files:**
+- [Python webserver program](./server.py)
+- [HTML page showing TCP/IP protocols](./index.html)
 
-4. Open a browser and visit http://127.0.0.1:8000
-5. Press Ctrl+C in the terminal to stop the server.
+**Program - server.py**
 
-## PROGRAM - server.py
 ```python
 from http.server import HTTPServer, SimpleHTTPRequestHandler
 
@@ -54,12 +55,22 @@ print("Press Ctrl + C to stop the server.")
 try:
     server.serve_forever()
 except KeyboardInterrupt:
-    print("\nServer stopped.")
+    print("\\nServer stopped.")
     server.server_close()
 ```
 
+**How to run**
+
+```bash
+python server.py
+```
+
+Open http://127.0.0.1:8000/ in a browser.
+
 ## OUTPUT
+
 The browser displays the TCP/IP Protocol Suite webpage with student details and descriptions of HTTP, HTTPS, FTP, SMTP, DNS, TCP, UDP, IP, DHCP and SSH.
 
 ## RESULT
+
 The simple webserver was implemented using Python and successfully serves the HTML page on localhost port 8000.
